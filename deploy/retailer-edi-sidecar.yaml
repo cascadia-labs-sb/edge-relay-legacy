@@ -1,0 +1,17 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  name: storefront-relay
+  labels:
+    app: storefront-relay
+spec:
+  containers:
+    - name: relay
+      image: ghcr.io/cascadia-labs-sb/edge-relay-storefront:2025.11.3
+      ports:
+        - containerPort: 8443
+    - name: retailer-edi
+      image: ghcr.io/cascadia-labs-sb/retailer-edi-sidecar:4.8.2
+      args: ["--listen", ":8089"]
+      ports:
+        - containerPort: 8089
